@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindmap - String trong Java</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 40px 20px;
+            overflow: auto;
+        }
+        
+        .mindmap-container {
+            width: 100%;
+            max-width: 1800px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 1200px;
+        }
+        
+        svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .node {
+            position: absolute;
+            padding: 18px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .node:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .central-node {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            font-size: 22px;
+            padding: 25px 45px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .branch-node {
+            border: 3px solid;
+            background: white;
+            min-width: 280px;
+        }
+        
+        .branch-1 { border-color: #8BBDD9; }
+        .branch-2 { border-color: #A8D5A1; }
+        .branch-3 { border-color: #8BBDD9; }
+        .branch-4 { border-color: #8BBDD9; }
+        .branch-5 { border-color: #FFE4A3; }
+        .branch-6 { border-color: #D4C5E2; }
+        
+        .sub-title {
+            color: #333;
+            font-size: 14px;
+            opacity: 0.7;
+            display: block;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+        
+        .sub-items {
+            margin-top: 12px;
+            padding-left: 15px;
+            border-left: 3px solid #ddd;
+        }
+        
+        .sub-item {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #555;
+            font-weight: 400;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .sub-item:before {
+            content: "●";
+            margin-right: 8px;
+            color: #999;
+            font-size: 10px;
+        }
+        
+        .code-snippet {
+            background: #2d3436;
+            color: #74b9ff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+        
+        line {
+            stroke-width: 2.5;
+            stroke-linecap: round;
+        }
+        
+        @media (max-width: 1400px) {
+            .mindmap-container {
+                min-height: 1600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mindmap-container">
+        <svg id="connections"></svg>
+        
+        <!-- Central Node -->
+        <div class="node central-node" id="center" style="left: 50%; top: 50%; transform: translate(-50%, -50%);">
+            STRING TRONG JAVA
+        </div>
+        
+        <!-- Branch 1: Giới thiệu -->
+        <div class="node branch-node branch-1" id="branch1" style="left: 8%; top: 8%;">
+            <div style="color: #5DADE2; font-size: 17px;">Giới thiệu String</div>
+            <div class="sub-items">
+                <div class="sub-item">String là lớp hợp các ký tự</div>
+                <div class="sub-item">3 lớp: String, StringBuilder, StringBuffer</div>
+                <div class="sub-item"><strong>Immutable:</strong> Không thể thay đổi</div>
+                <div class="sub-item"><strong>Mutable:</strong> Có thể thay đổi</div>
+                <div class="sub-item">String Pool trong Heap</div>
+            </div>
+        </div>
+        
+        <!-- Branch 2: Khai báo -->
+        <div class="node branch-node branch-1" id="branch2" style="right: 8%; top: 8%;">
+            <div style="color: #5DADE2; font-size: 17px;">Khai báo String</div>
+            <div class="sub-items">
+                <div class="sub-item">
+                    <strong>Primitive:</strong>
+                    <div class="code-snippet">String s = "Hello";</div>
+                </div>
+                <div class="sub-item">
+                    <strong>Reference:</strong>
+                    <div class="code-snippet">String s = new String("Hi");</div>
+                </div>
+                <div class="sub-item">Ưu tiên dùng primitive</div>
+            </div>
+        </div>
+        
+        <!-- Branch 3: Phương thức cơ bản -->
+        <div class="node branch-node branch-2" id="branch3" style="left: 4%; top: 42%;">
+            <div style="color: #52B788; font-size: 17px;">Phương thức cơ bản</div>
+            <div class="sub-items">
+                <div class="sub-item">length() - Độ dài chuỗi</div>
+                <div class="sub-item">charAt(int) - Ký tự tại vị trí</div>
+                <div class="sub-item">concat(String) - Nối chuỗi</div>
+                <div class="sub-item">equals() - So sánh bằng</div>
+                <div class="sub-item">toLowerCase/toUpperCase()</div>
+                <div class="sub-item">trim() - Xóa khoảng trắng</div>
+            </div>
+        </div>
+        
+        <!-- Branch 4: Tìm kiếm & Trích xuất -->
+        <div class="node branch-node branch-3" id="branch4" style="right: 4%; top: 42%;">
+            <div style="color: #5DADE2; font-size: 17px;">Tìm kiếm & Trích xuất</div>
+            <div class="sub-items">
+                <div class="sub-item">indexOf() - Vị trí đầu tiên</div>
+                <div class="sub-item">lastIndexOf() - Vị trí cuối</div>
+                <div class="sub-item">contains() - Kiểm tra chứa</div>
+                <div class="sub-item">startsWith() / endsWith()</div>
+                <div class="sub-item">substring() - Cắt chuỗi</div>
+            </div>
+        </div>
+        
+        <!-- Branch 5: StringBuilder vs StringBuffer -->
+        <div class="node branch-node branch-5" id="branch5" style="left: 10%; bottom: 12%;">
+            <div style="color: #F39C12; font-size: 17px;">StringBuilder vs StringBuffer</div>
+            <div class="sub-items">
+                <div class="sub-item"><strong>StringBuilder:</strong> Nhanh, không thread-safe</div>
+                <div class="sub-item"><strong>StringBuffer:</strong> Chậm hơn, thread-safe</div>
+                <div class="sub-item">append(), insert(), delete()</div>
+                <div class="sub-item">reverse(), replace()</div>
+            </div>
+        </div>
+        
+        <!-- Branch 6: Regular Expression -->
+        <div class="node branch-node branch-6" id="branch6" style="right: 10%; bottom: 12%;">
+            <div style="color: #9B59B6; font-size: 17px;">Regular Expression</div>
+            <div class="sub-items">
+                <div class="sub-item">Pattern.matches(regex, input)</div>
+                <div class="sub-item">[abc] - Một trong các ký tự</div>
+                <div class="sub-item">\d - Chữ số [0-9]</div>
+                <div class="sub-item">\w - Ký tự chữ</div>
+                <div class="sub-item">* + ? {n} {n,m}</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function drawConnection(from, to, color) {
+            const svg = document.getElementById('connections');
+            const fromEl = document.getElementById(from);
+            const toEl = document.getElementById(to);
+            
+            const fromRect = fromEl.getBoundingClientRect();
+            const toRect = toEl.getBoundingClientRect();
+            const container = document.querySelector('.mindmap-container').getBoundingClientRect();
+            
+            const x1 = fromRect.left + fromRect.width / 2 - container.left;
+            const y1 = fromRect.top + fromRect.height / 2 - container.top;
+            const x2 = toRect.left + toRect.width / 2 - container.left;
+            const y2 = toRect.top + toRect.height / 2 - container.top;
+            
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', x1);
+            line.setAttribute('y1', y1);
+            line.setAttribute('x2', x2);
+            line.setAttribute('y2', y2);
+            line.setAttribute('stroke', color);
+            svg.appendChild(line);
+        }
+        
+        setTimeout(() => {
+            drawConnection('center', 'branch1', '#8BBDD9');
+            drawConnection('center', 'branch2', '#8BBDD9');
+            drawConnection('center', 'branch3', '#A8D5A1');
+            drawConnection('center', 'branch4', '#8BBDD9');
+            drawConnection('center', 'branch5', '#FFE4A3');
+            drawConnection('center', 'branch6', '#D4C5E2');
+        }, 100);
+        
+        window.addEventListener('resize', () => {
+            const svg = document.getElementById('connections');
+            svg.innerHTML = '';
+            setTimeout(() => {
+                drawConnection('center', 'branch1', '#8BBDD9');
+                drawConnection('center', 'branch2', '#8BBDD9');
+                drawConnection('center', 'branch3', '#A8D5A1');
+                drawConnection('center', 'branch4', '#8BBDD9');
+                drawConnection('center', 'branch5', '#FFE4A3');
+                drawConnection('center', 'branch6', '#D4C5E2');
+            }, 100);
+        });
+    </script>
+</body>
+</html>
